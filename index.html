@@ -78,7 +78,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    text-decoration: none;
     color: inherit;
     transition: transform 0.12s ease, border-color 0.12s ease;
   }
@@ -126,6 +125,28 @@
     font-size: 0.78rem;
     color: var(--muted);
     margin-top: 0.25rem;
+    gap: 0.5rem;
+  }
+  .card-lang {
+    display: flex;
+    align-items: center;
+  }
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .card-actions a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+  }
+  .card-actions a.primary {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .card-actions a:hover {
+    text-decoration: underline;
   }
   .lang-dot {
     display: inline-block;
@@ -202,11 +223,11 @@
 
     grid.innerHTML = '';
     for (const p of filtered) {
-      const card = document.createElement('a');
+      const card = document.createElement('div');
       card.className = 'card';
-      card.href = p.url;
-      card.target = '_blank';
-      card.rel = 'noopener noreferrer';
+
+      const primaryHref = p.liveUrl || p.repoUrl;
+      const primaryLabel = p.liveUrl ? 'Open app' : 'Open repo';
 
       card.innerHTML = `
         <div class="card-top">
@@ -215,7 +236,11 @@
         </div>
         <div class="card-desc">${p.description}</div>
         <div class="card-footer">
-          <span>${p.language ? `<span class="lang-dot"></span>${p.language}` : ''}</span>
+          <span class="card-lang">${p.language ? `<span class="lang-dot"></span>${p.language}` : ''}</span>
+          <span class="card-actions">
+            ${p.liveUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}
+            <a class="primary" href="${primaryHref}" target="_blank" rel="noopener noreferrer">${primaryLabel} ↗</a>
+          </span>
         </div>
       `;
       grid.appendChild(card);
