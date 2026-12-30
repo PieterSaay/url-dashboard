@@ -190,30 +190,34 @@
   <p class="empty-state" id="empty-state">No projects match your search.</p>
 
   <footer>
-    <p>Edit <code>projects.js</code> to add, remove, or update entries.</p>
+    <p id="list-source">Loading the latest list from GitHub…</p>
   </footer>
 </div>
 
-<script src="projects.js?v=3"></script>
+<script src="projects.js?v=4"></script>
+<script src="project-list.js?v=1"></script>
 <script>
   const grid = document.getElementById('grid');
   const searchInput = document.getElementById('search');
   const langFilter = document.getElementById('lang-filter');
   const emptyState = document.getElementById('empty-state');
+  const listSource = document.getElementById('list-source');
 
-  const languages = [...new Set(projects.map(p => p.language).filter(Boolean))].sort();
-  for (const lang of languages) {
-    const opt = document.createElement('option');
-    opt.value = lang;
-    opt.textContent = lang;
-    langFilter.appendChild(opt);
+  // Show the saved list straight away, then replace it with the one from GitHub.
+  let shownProjects = projects;
+
+  function renderLanguages() {
+    const selected = langFilter.value;
+    const languages = [...new Set(shownProjects.map(p => p.language).filter(Boolean))].sort();
+    langFilter.replaceChildren(new Option('All languages', ''), ...languages.map(l => new Option(l, l)));
+    langFilter.value = languages.includes(selected) ? selected : '';
   }
 
   function render() {
     const query = searchInput.value.trim().toLowerCase();
     const lang = langFilter.value;
 
-    const filtered = projects.filter(p => {
+    const filtered = shownProjects.filter(p => {
       const matchesQuery = !query ||
         p.name.toLowerCase().includes(query) ||
         p.description.toLowerCase().includes(query);
@@ -231,15 +235,15 @@
 
       card.innerHTML = `
         <div class="card-top">
-          <span class="card-title">${p.name}</span>
+          <span class="card-title">${escapeHtml(p.name)}</span>
           ${p.private ? '<span class="badge private">Private</span>' : ''}
         </div>
-        <div class="card-desc">${p.description}</div>
+        <div class="card-desc">${escapeHtml(p.description)}</div>
         <div class="card-footer">
-          <span class="card-lang">${p.language ? `<span class="lang-dot"></span>${p.language}` : ''}</span>
+          <span class="card-lang">${p.language ? `<span class="lang-dot"></span>${escapeHtml(p.language)}` : ''}</span>
           <span class="card-actions">
-            ${p.liveUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}
-            <a class="primary" href="${primaryHref}" target="_blank" rel="noopener noreferrer">${primaryLabel} ↗</a>
+            ${p.liveUrl ? `<a href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}
+            <a class="primary" href="${escapeHtml(primaryHref)}" target="_blank" rel="noopener noreferrer">${primaryLabel} ↗</a>
           </span>
         </div>
       `;
@@ -251,7 +255,20 @@
 
   searchInput.addEventListener('input', render);
   langFilter.addEventListener('change', render);
-  render();
+
+  function showProjects(list) {
+    shownProjects = list;
+    renderLanguages();
+    render();
+  }
+
+  showProjects(projects);
+  loadProjects(projects).then(result => {
+    showProjects(result.projects);
+    listSource.textContent = result.isLive
+      ? 'Public projects are read live from GitHub.'
+      : 'GitHub could not be reached, so this is the saved list.';
+  });
 </script>
 </body>
 </html>

@@ -10,14 +10,23 @@ Use the search box and language filter at the top to quickly find a project.
 
 ## Adding / updating projects
 
-Edit `projects.js` — each entry is a plain object:
+Public repos are read from the GitHub API, so new ones appear by themselves. Forks, archived repos and empty repos are hidden.
+
+Edit `projects.js` to set a better description, add a private project or update the backup list that is shown when GitHub can't be reached:
 
 ```js
 {
   name: "repo-name",
-  url: "https://github.com/owner/repo-name",
+  liveUrl: "https://owner.github.io/repo-name/", // or null
+  repoUrl: "https://github.com/owner/repo-name",
   description: "One-line description of what it does.",
   language: "JavaScript", // or null
   private: false
 }
+```
+
+## Tests
+
+```
+node --test
 ```

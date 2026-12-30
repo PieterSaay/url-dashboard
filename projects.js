@@ -1,5 +1,8 @@
-// List of GitHub projects shown on the dashboard.
-// Add, remove, or edit entries here — index.html reads this file directly.
+// Saved project details. Public repos are read from the GitHub API (see project-list.js).
+// This file is used for:
+//   - descriptions: these win over the description on GitHub
+//   - private projects, which the public API doesn't return
+//   - the whole list, when the GitHub API can't be reached
 //
 // liveUrl: the deployed app to open when clicking the card (null if there's
 //          no browser-testable deployment — e.g. a mobile app or workflow).
@@ -70,11 +73,27 @@ const projects = [
     private: false
   },
   {
-    name: "LearningHub",
-    liveUrl: "https://pietersaay.github.io/LearningHub/",
-    repoUrl: "https://github.com/PieterSaay/LearningHub",
-    description: "Hub for learning resources and projects.",
-    language: null,
+    name: "AKS-kubernetes",
+    liveUrl: "https://pietersaay.github.io/AKS-kubernetes/",
+    repoUrl: "https://github.com/PieterSaay/AKS-kubernetes",
+    description: "Kubernetes learning path on AKS in 28 stages, with a worked example.",
+    language: "HTML",
+    private: false
+  },
+  {
+    name: "my-business",
+    liveUrl: null,
+    repoUrl: "https://github.com/PieterSaay/my-business",
+    description: "Live dashboard for watching AI agents work, fed by n8n through a webhook relay.",
+    language: "TypeScript",
+    private: false
+  },
+  {
+    name: "income-expense-folders",
+    liveUrl: null,
+    repoUrl: "https://github.com/PieterSaay/income-expense-folders",
+    description: "Prototype for sorting bank transactions into budget folders by drag and drop.",
+    language: "TypeScript",
     private: false
   },
   {
