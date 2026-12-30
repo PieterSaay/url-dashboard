@@ -57,9 +57,9 @@ const projects = [
     private: false
   },
   {
-    name: "my-business",
+    name: "agent-dashboard",
     liveUrl: null,
-    repoUrl: "https://github.com/PieterSaay/my-business",
+    repoUrl: "https://github.com/PieterSaay/agent-dashboard",
     description: "Live dashboard for watching AI agents work, fed by n8n through a webhook relay.",
     language: "TypeScript",
     private: false
