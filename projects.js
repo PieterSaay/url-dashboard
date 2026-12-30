@@ -9,10 +9,10 @@
 // repoUrl: the GitHub repository, always shown as a secondary "Source" link.
 const projects = [
   {
-    name: "IA-tool-builder",
-    liveUrl: "https://pietersaay.github.io/IA-tool-builder/",
-    repoUrl: "https://github.com/PieterSaay/IA-tool-builder",
-    description: "AI subscription product design tool — builder for AI-powered tools/products.",
+    name: "third-umpire",
+    liveUrl: "https://pietersaay.github.io/third-umpire/",
+    repoUrl: "https://github.com/PieterSaay/third-umpire",
+    description: "Cricket rules assistant that answers questions with the Law they come from. Works offline.",
     language: "JavaScript",
     private: false
   },
