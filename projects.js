@@ -65,9 +65,9 @@ const projects = [
     private: false
   },
   {
-    name: "FolderPass",
+    name: "folder-pass",
     liveUrl: null,
-    repoUrl: "https://github.com/PieterSaay/FolderPass",
+    repoUrl: "https://github.com/PieterSaay/folder-pass",
     description: "Secure folder app for Android with passcode-protected access.",
     language: "Kotlin",
     private: true
