@@ -22,14 +22,6 @@ const projects = [
     private: false
   },
   {
-    name: "kids-rewards",
-    liveUrl: "https://pietersaay.github.io/kids-rewards/",
-    repoUrl: "https://github.com/PieterSaay/kids-rewards",
-    description: "Reward points tracker to motivate kids for chores and good behavior.",
-    language: "TypeScript",
-    private: false
-  },
-  {
     name: "MyLearning",
     liveUrl: "https://pietersaay.github.io/MyLearning/",
     repoUrl: "https://github.com/PieterSaay/MyLearning",

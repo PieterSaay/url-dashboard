@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No build step and no packages.
 
 ## Rules
 - Add or change projects in `projects.js` only. Use `liveUrl: null` when there is nothing to open in a browser.
-- After changing `projects.js`, raise the number in `projects.js?v=2` in `index.html`, or browsers may show the old list.
+- After changing `projects.js`, raise the version number after `projects.js?v=` in `index.html`, or browsers may show the old list.
 - The site is public. Don't add details of private projects.
 
 ## Deployment
