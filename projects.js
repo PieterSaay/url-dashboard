@@ -25,14 +25,6 @@ const projects = [
     private: false
   },
   {
-    name: "MyLearning",
-    liveUrl: "https://pietersaay.github.io/MyLearning/",
-    repoUrl: "https://github.com/PieterSaay/MyLearning",
-    description: "Learning application for grade one to seven (WonderLearn PWA).",
-    language: "JavaScript",
-    private: false
-  },
-  {
     name: "oak-and-ord",
     liveUrl: "https://pietersaay.github.io/oak-and-ord/",
     repoUrl: "https://github.com/PieterSaay/oak-and-ord",
