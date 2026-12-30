@@ -33,22 +33,6 @@ const projects = [
     private: false
   },
   {
-    name: "my-camunda-workflow",
-    liveUrl: null,
-    repoUrl: "https://github.com/PieterSaay/my-camunda-workflow",
-    description: "Camunda BPMN workflow demo modeling a bank transfer process.",
-    language: "C#",
-    private: false
-  },
-  {
-    name: "sunsynk-workfkow-",
-    liveUrl: null,
-    repoUrl: "https://github.com/PieterSaay/sunsynk-workfkow-",
-    description: "n8n automation workflow that connects to the Sunsynk solar inverter API.",
-    language: null,
-    private: false
-  },
-  {
     name: "oak-and-ord",
     liveUrl: "https://pietersaay.github.io/oak-and-ord/",
     repoUrl: "https://github.com/PieterSaay/oak-and-ord",
