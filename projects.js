@@ -57,14 +57,6 @@ const projects = [
     private: false
   },
   {
-    name: "KidsScoreCard",
-    liveUrl: "https://pietersaay.github.io/KidsScoreCard/",
-    repoUrl: "https://github.com/PieterSaay/KidsScoreCard",
-    description: "Scorecard app for tracking kids' chores and behavior.",
-    language: "HTML",
-    private: false
-  },
-  {
     name: "agecalculator",
     liveUrl: "https://pietersaay.github.io/agecalculator/",
     repoUrl: "https://github.com/PieterSaay/agecalculator",
