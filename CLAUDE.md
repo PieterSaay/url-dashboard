@@ -20,7 +20,7 @@ Plain HTML, CSS and JavaScript. No build step and no packages.
 - The site is public. Never add an API token, and don't add details of private projects.
 
 ## Deployment
-A push to `main` publishes the whole repo folder to GitHub Pages, including this file.
+Every push runs the tests on GitHub. A push to `main` also publishes the whole repo folder to GitHub Pages, including this file, but only if the tests pass.
 
 ## Gotchas
 - Without a token, GitHub allows 60 API requests per hour for each internet connection. After that, the page shows the backup list and says so.
