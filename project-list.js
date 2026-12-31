@@ -1,7 +1,7 @@
 // Builds the dashboard's project list from the GitHub API and projects.js.
 // Loaded as a plain script in the browser and with require() in the tests.
 const GITHUB_USER = "PieterSaay";
-const DASHBOARD_REPO = "URL-dashboard";
+const DASHBOARD_REPO = "url-dashboard";
 const REPOS_API = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`;
 
 function toProject(repo, savedProject) {

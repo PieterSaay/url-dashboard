@@ -33,17 +33,17 @@ const projects = [
     private: false
   },
   {
-    name: "agecalculator",
-    liveUrl: "https://pietersaay.github.io/agecalculator/",
-    repoUrl: "https://github.com/PieterSaay/agecalculator",
+    name: "age-calculator",
+    liveUrl: "https://pietersaay.github.io/age-calculator/",
+    repoUrl: "https://github.com/PieterSaay/age-calculator",
     description: "Simple web app that calculates a person's age from their birth date.",
     language: "HTML",
     private: false
   },
   {
-    name: "AKS-kubernetes",
-    liveUrl: "https://pietersaay.github.io/AKS-kubernetes/",
-    repoUrl: "https://github.com/PieterSaay/AKS-kubernetes",
+    name: "aks-kubernetes",
+    liveUrl: "https://pietersaay.github.io/aks-kubernetes/",
+    repoUrl: "https://github.com/PieterSaay/aks-kubernetes",
     description: "Kubernetes learning path on AKS in 28 stages, with a worked example.",
     language: "HTML",
     private: false

@@ -37,7 +37,7 @@ test("a description in projects.js wins, and a missing one gets a placeholder", 
 test("empty, archived and forked repos and the dashboard itself are hidden", () => {
   const repos = [
     repo("empty", { size: 0 }), repo("old", { archived: true }),
-    repo("copy", { fork: true }), repo("URL-dashboard"), repo("shown")
+    repo("copy", { fork: true }), repo("url-dashboard"), repo("shown")
   ];
   assert.deepEqual(mergeProjects(repos, []).map(p => p.name), ["shown"]);
 });
